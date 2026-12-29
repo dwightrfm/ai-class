@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>AI Education &amp; Automation with Dwight Dillon</title>
+<meta name="description" content="Learn to run your own AI agents right alongside BSC Pro, myWFG.com, and ChatGPT. Group classes and one on one.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dwightrfm.github.io/ai-class/">
+<meta property="og:title" content="AI classes with Dwight Dillon">
+<meta property="og:description" content="Build your own C-suite of virtual employees. Group classes and one on one.">
+<meta property="og:image" content="https://dwightrfm.github.io/ai-class/assets/preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  :root{
+    --navy:#0F1B33; --navy2:#1B2A4A; --accent:#E5421F; --accent-d:#D13713;
+    --ink:#10182B; --muted:#5f6674; --line:#e3e6eb; --soft:#FAF8F6; --green:#5fd08a;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;background:#fff;color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.6}
+  .wrap{max-width:760px;margin:0 auto;padding:0 22px}
+  :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+
+  /* TOP */
+  header{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 100%);color:#fff;padding:54px 0 48px}
+  .eyebrow{font-size:11px;font-weight:700;letter-spacing:.26em;text-transform:uppercase;opacity:.7;margin-bottom:14px}
+  h1{font-size:34px;font-weight:800;letter-spacing:-.01em;line-height:1.15;margin-bottom:14px;text-wrap:balance}
+  h1 span{color:#F0532F}
+  h1 i{color:#fff;font-style:normal}
+  .lede{font-size:17px;opacity:.88;max-width:560px;text-wrap:pretty}
+  .by{margin-top:22px;font-size:13px;opacity:.8}
+  header .btn{width:auto;padding:14px 28px}
+
+  section{padding:46px 0;border-bottom:1px solid var(--line)}
+  h2{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-d);margin-bottom:20px}
+  h3{font-size:20px;font-weight:800;margin-bottom:6px}
+
+  /* WALK AWAY WITH */
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .card{border:1px solid var(--line);border-radius:14px;padding:18px}
+  .card .ic{font-size:20px;margin-bottom:8px}
+  .card h4{font-size:15px;font-weight:800;margin-bottom:4px}
+  .card p{font-size:13.5px;color:var(--muted)}
+
+  /* PROOF */
+  .proof{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;text-align:center}
+  .stat{background:var(--soft);border-radius:14px;padding:20px 12px}
+  .stat .n{font-size:26px;font-weight:800;color:var(--navy);line-height:1.3}
+  .stat .l{font-size:12px;color:var(--muted);margin-top:4px}
+  .src{font-size:12px;color:var(--muted);margin:10px 0 24px;text-align:center}
+  /* Both videos end up the same height: 16:9 beside 9:16 */
+  .vids{display:grid;grid-template-columns:1.7778fr .5625fr;gap:14px}
+  .vid{position:relative;border-radius:14px;overflow:hidden;background:var(--navy);aspect-ratio:16/9}
+  .vid.tall{aspect-ratio:9/16}
+  .vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+  .play{position:absolute;left:14px;bottom:14px;width:52px;height:52px;border:0;border-radius:50%;background:var(--accent-d);cursor:pointer;display:grid;place-items:center}
+  .play::after{content:"";border-left:15px solid #fff;border-block:10px solid transparent;margin-left:5px}
+  .play[hidden]{display:none}
+  .quote{border-left:3px solid var(--accent);background:var(--soft);border-radius:0 12px 12px 0;padding:16px 18px;margin-top:16px;font-size:14.5px}
+  .quote p+p{margin-top:10px}
+  .quote cite{display:block;margin-top:8px;font-size:12px;color:var(--muted);font-weight:700;font-style:normal}
+  .quote summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--accent-d);margin-top:8px;padding:6px 0}
+  .quote details[open] summary{margin-bottom:6px}
+
+  /* OFFER */
+  .offers{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .offer{background:var(--navy);color:#fff;border-radius:18px;padding:28px 26px;display:flex;flex-direction:column}
+  .offer h3{margin-bottom:2px}
+  .offer .sub{font-size:13.5px;opacity:.78;margin-bottom:18px}
+  .prices{display:flex;gap:26px;min-height:68px}
+  .price{font-size:40px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+  .price small{display:block;font-size:13px;font-weight:600;opacity:.78;margin-top:7px}
+  .offer ul{list-style:none;margin:16px 0 0}
+  .offer li{padding:9px 0;border-top:1px solid rgba(255,255,255,.14);font-size:14.5px;display:flex;gap:10px;line-height:1.45}
+  .offer li::before{content:"✓";color:var(--green);font-weight:800}
+  .offer .btn{margin-top:auto}
+  .offer ul{margin-bottom:20px}
+  .fine{font-size:12.5px;color:var(--muted);margin-top:16px}
+
+  /* STEPS */
+  .step{border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:24px;position:relative;transition:opacity .3s}
+  .step.locked{opacity:.45}
+  .step .num{position:absolute;top:-14px;left:20px;background:var(--accent-d);color:#fff;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px}
+  .step h3{margin:6px 0 4px}
+  .step p.s{font-size:14px;color:var(--muted);margin-bottom:16px}
+  fieldset{border:0}
+  legend,.f{display:block;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin:14px 0 6px}
+  input[type=text],input[type=email],input[type=date]{width:100%;min-height:48px;padding:12px 14px;border:1px solid #c9ced6;border-radius:10px;font-size:16px;font-family:inherit;color:var(--ink);background:#fff}
+  .pick{display:grid;gap:8px}
+  .pick label{display:flex;align-items:center;gap:12px;border:1px solid #c9ced6;border-radius:10px;padding:12px 14px;font-size:15px;font-weight:600;cursor:pointer}
+  .pick label b{margin-left:auto;font-variant-numeric:tabular-nums}
+  .pick label:has(:checked){border-color:var(--accent-d);box-shadow:inset 0 0 0 1px var(--accent-d);background:#fff7f4}
+  .pick input,.agree input{width:20px;height:20px;accent-color:var(--accent-d);flex-shrink:0}
+  .agree{display:flex;gap:10px;align-items:flex-start;margin-top:18px;font-size:14px}
+  .agree button{background:none;border:0;font:inherit;color:var(--accent-d);font-weight:700;text-decoration:underline;cursor:pointer;text-align:left}
+
+  .btn{display:inline-block;width:100%;text-align:center;background:var(--accent-d);color:#fff;border:none;border-radius:12px;padding:15px;font-size:16px;font-weight:800;cursor:pointer;font-family:inherit;text-decoration:none;margin-top:18px;transition:transform .08s,opacity .2s}
+  .btn:active{transform:scale(.99)}
+  .btn:disabled{opacity:.4;cursor:not-allowed}
+  .btn.navy{background:var(--navy)}
+  .btn.ghost{background:#fff;color:var(--navy);box-shadow:inset 0 0 0 2px var(--navy)}
+
+  .pay-method{border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+  .pay-label{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-d);margin-bottom:12px}
+  .or{display:flex;align-items:center;gap:14px;color:var(--muted);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;margin:14px 0}
+  .or::before,.or::after{content:"";flex:1;border-top:1px solid var(--line)}
+  .pay-row{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+  .qr{text-align:center;font-size:12px;color:var(--muted)}
+  .qr img{width:150px;height:150px;border:1px solid var(--line);border-radius:12px;padding:4px;display:block;margin-bottom:6px}
+  .pay-info{flex:1;min-width:200px}
+  .handle{font-size:22px;font-weight:800;color:var(--navy)}
+  .amt{font-size:13px;color:var(--muted);margin-top:2px}
+  .msg{background:var(--soft);border-radius:12px;padding:14px 16px;font-size:14px;white-space:pre-line;overflow-wrap:anywhere}
+
+  /* AGREEMENT */
+  dialog{border:none;border-radius:16px;max-width:600px;width:92%;padding:0;margin:auto;color:var(--ink)}
+  dialog::backdrop{background:rgba(15,27,51,.55)}
+  .modal-head{background:var(--navy);color:#fff;padding:14px 14px 14px 22px;display:flex;justify-content:space-between;align-items:center}
+  .modal-head h3{margin:0;font-size:16px}
+  .modal-head button{background:none;border:none;color:#fff;font-size:26px;line-height:1;cursor:pointer;width:44px;height:44px}
+  .modal-body{padding:22px;max-height:65vh;overflow:auto;font-size:14px}
+  .modal-body h4{font-size:14px;margin:16px 0 4px;color:var(--navy)}
+  .modal-body h4:first-child{margin-top:0}
+  .modal-body p{color:#444;margin-bottom:6px}
+
+  footer{padding:40px 0;text-align:center;color:var(--muted);font-size:12px}
+  [hidden]{display:none!important}
+
+  @media(max-width:600px){
+    .grid,.offers,.vids{grid-template-columns:minmax(0,1fr)}
+    .proof{gap:8px} .stat{padding:16px 6px} .stat .n{font-size:22px}
+    .vid.tall{aspect-ratio:4/5} .vid.tall video{object-position:50% 60%}
+    .prices{min-height:0}
+    header .btn{width:100%}
+    h1 span{display:inline-block}
+    .pay-row{justify-content:center}
+  }
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto} *{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="eyebrow">AI Education &amp; Automation</div>
+    <h1>Build your own <span>C-suite of virtual employees<i>.</i></span></h1>
+    <p class="lede">Learn to run your own AI agents right alongside BSC Pro, myWFG.com, ChatGPT, and whatever comes out next. Build one brain, and the tool doesn't matter.</p>
+    <div class="by">with <b>Dwight Dillon</b> &nbsp;·&nbsp; group classes and one on one</div>
+    <a class="btn" href="#offer">Save my seat</a>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <h2>What you walk away with</h2>
+    <div class="grid">
+      <div class="card"><div class="ic" aria-hidden="true">🧠</div><h4>Your own brain page</h4><p>One page about you. Any AI that reads it knows who you are and what you're chasing.</p></div>
+      <div class="card"><div class="ic" aria-hidden="true">🤖</div><h4>Your own AI agents</h4><p>Built around your actual business, working side by side with BSC Pro and myWFG.com.</p></div>
+      <div class="card"><div class="ic" aria-hidden="true">🔌</div><h4>The skill, not just the tool</h4><p>ChatGPT today, something new tomorrow. Plug in the same brain and keep going.</p></div>
+      <div class="card"><div class="ic" aria-hidden="true">🗣️</div><h4>Your voice</h4><p>Agents that write and respond the way you do, so it still sounds like you.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Why financial professionals are working with me</h2>
+    <div class="proof">
+      <div class="stat"><div class="n">4+ hrs</div><div class="l">given back a day</div></div>
+      <div class="stat"><div class="n">11</div><div class="l">agents working together</div></div>
+      <div class="stat"><div class="n">0</div><div class="l">coding background needed</div></div>
+    </div>
+    <p class="src">Emily's results, from the video below. All four people here learned one on one.</p>
+
+    <div class="vids">
+      <div class="vid"><video src="assets/emily.mp4" poster="assets/emily.jpg" preload="metadata" playsinline></video><button class="play" aria-label="Play Emily's video"></button></div>
+      <div class="vid tall"><video src="assets/odalys.mp4" poster="assets/odalys.jpg" preload="metadata" playsinline></video><button class="play" aria-label="Play Odalys's video"></button></div>
+    </div>
+
+    <blockquote class="quote"><p>"Dwight's program walked me through step by step on how to build an AI agent for my own company with no coding background needed. Now today, a huge portion of my daily business processes are automated."</p><cite>Emily Feliton, Financial Professional</cite></blockquote>
+    <blockquote class="quote"><p>"It's like having a back office team work while I sleep, so I can spend time on what I love, connecting with people and changing people's lives."</p><cite>Odalys Mendez</cite></blockquote>
+    <blockquote class="quote"><p>"He has a unique ability to take something that can feel complex or intimidating, like AI, and break it down into simple, practical steps that are easy to understand and apply right away. He's patient, clear, and genuinely wants people to succeed."</p>
+      <details><summary>Read all of Kaili's words</summary>
+        <p>"Working with Dwight has been incredibly valuable for my business. He has helped me streamline so many aspects of what I do through AI, improving efficiency, simplifying workflows, and creating systems that save both time and energy. What once felt overwhelming now feels much more manageable because of his guidance.</p>
+        <p>One of Dwight's greatest strengths is his teaching style. He has a unique ability to take something that can feel complex or intimidating, like AI, and break it down into simple, practical steps that are easy to understand and apply right away. He's patient, clear, and genuinely wants people to succeed.</p>
+        <p>I truly believe AI is not just a trend. It's becoming an essential tool for the future of business. Whether you're in finance, marketing, entrepreneurship, or virtually any industry, learning how to leverage AI can create a major competitive advantage. It helps businesses operate smarter, communicate better, and scale faster.</p>
+        <p>Because of that, having the right mentor makes all the difference, and Dwight is exactly that. I recommend him with complete confidence to anyone looking to understand AI and use it to grow their business in meaningful ways."</p>
+      </details>
+      <cite>Kaili Kimura, Senior Marketing Director &amp; Broker, Revolution Financial Management</cite></blockquote>
+    <blockquote class="quote"><p>"Dwight was an excellent teacher when showing me how to create AI agents, very patient, knowledgeable, and when I had an issue with my terminal he was able to find a solution in less than 24 hours."</p><cite>Brilynn, Assistant to Olivia Sula-Wang</cite></blockquote>
+  </div>
+</section>
+
+<section id="offer">
+  <div class="wrap">
+    <h2>The offer</h2>
+    <div class="offers">
+      <div class="offer">
+        <h3>Group classes</h3>
+        <p class="sub">Learn it with other professionals.</p>
+        <div class="prices"><div class="price">$500<small>per person</small></div><div class="price">$750<small>per couple</small></div></div>
+        <ul>
+          <li>Three live classes a month</li>
+          <li>Build your brain page in class</li>
+          <li>Put your agents to work next to BSC Pro and myWFG.com</li>
+          <li>Practice in between, come back with questions</li>
+        </ul>
+        <a class="btn" href="#enroll" data-pick="solo">Save my seat</a>
+      </div>
+      <div class="offer">
+        <h3>One on one</h3>
+        <p class="sub">The super deep dive.</p>
+        <div class="prices"><div class="price">$1,500<small>four private classes</small></div></div>
+        <ul>
+          <li>Once a week for a month</li>
+          <li>Agents built around your business</li>
+          <li>Setup, automations, and your voice baked in</li>
+          <li>You leave able to build more on your own</li>
+        </ul>
+        <a class="btn" href="#enroll" data-pick="one">Start my deep dive</a>
+      </div>
+    </div>
+    <p class="fine">Paid in full up front and non-refundable. Group classes are recorded: my teaching only, never your screen. Full terms are in the agreement below.</p>
+  </div>
+</section>
+
+<section id="enroll">
+  <div class="wrap">
+    <h2>Enroll in 3 steps</h2>
+
+    <form class="step" id="step1">
+      <div class="num" aria-hidden="true">1</div>
+      <h3>Agree &amp; enroll</h3>
+      <p class="s">Tell me who you are and which one fits.</p>
+      <fieldset>
+        <legend>Which one?</legend>
+        <div class="pick">
+          <label><input type="radio" name="plan" value="solo" checked>Group, just me<b>$500</b></label>
+          <label><input type="radio" name="plan" value="couple">Group, the two of us<b>$750</b></label>
+          <label><input type="radio" name="plan" value="one">One on one<b>$1,500</b></label>
+        </div>
+      </fieldset>
+      <label class="f" for="fname">Full name</label>
+      <input type="text" id="fname" placeholder="Your name" autocomplete="name" required>
+      <div id="partnerRow" hidden>
+        <label class="f" for="fpartner">Your partner's name</label>
+        <input type="text" id="fpartner" placeholder="Who's coming with you">
+      </div>
+      <label class="f" for="femail">Email</label>
+      <input type="email" id="femail" placeholder="you@email.com" autocomplete="email" required>
+      <div id="dateRow" hidden>
+        <label class="f" for="fdate">Preferred start (class 1)</label>
+        <input type="date" id="fdate">
+      </div>
+      <div class="agree">
+        <input type="checkbox" id="agreeBox" aria-labelledby="agreeText">
+        <span id="agreeText">I agree to the terms of the <button type="button" id="openTerms">AI Education Services Agreement</button>.</span>
+      </div>
+      <button class="btn navy" id="toPay" disabled>Continue</button>
+    </form>
+
+    <div class="step locked" id="step2" inert>
+      <div class="num" aria-hidden="true">2</div>
+      <h3>Hold your seat</h3>
+      <p class="s">Send <b class="amount">$500</b> by Venmo or Zelle with the note "AI Education." Your seat is yours once it lands.</p>
+      <div class="pay-method">
+        <div class="pay-label">Venmo</div>
+        <div class="pay-row">
+          <div class="qr"><img src="assets/venmo-qr.png" alt="QR code for Dwight's Venmo">Scan with your phone</div>
+          <div class="pay-info">
+            <div class="handle">@ddseminario</div>
+            <div class="amt">Venmo also accepts credit cards.</div>
+            <a class="btn" href="https://venmo.com/u/ddseminario" target="_blank" rel="noopener">Open Venmo</a>
+          </div>
+        </div>
+      </div>
+      <div class="or">or</div>
+      <div class="pay-method">
+        <div class="pay-label">Zelle</div>
+        <div class="handle">626-321-6858</div>
+        <div class="amt">Send through your bank's Zelle to this number, payable to Dwight Dillon-Seminario.</div>
+      </div>
+      <button class="btn navy" id="toBook" type="button">I've sent it</button>
+    </div>
+
+    <div class="step locked" id="step3" inert>
+      <div class="num" aria-hidden="true">3</div>
+      <h3>Tell me you're in</h3>
+      <p class="s" id="s3">Text me this, and I'll send you the class dates and the link.</p>
+      <div class="msg" id="msg"></div>
+      <a class="btn" id="sms" href="sms:+16263216858">Text it to me</a>
+      <button class="btn ghost" id="copy" type="button">Copy it instead</button>
+      <a class="btn navy" id="book" href="https://calendar.app.google/PtnwV3fdL7HGRceQA" target="_blank" rel="noopener" hidden>Book class 1 on my calendar</a>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap">AI Education &amp; Automation &nbsp;·&nbsp; Dwight Dillon-Seminario &nbsp;·&nbsp; Governed by North Carolina law</div></footer>
+
+<dialog id="contract" aria-labelledby="ct">
+  <div class="modal-head"><h3 id="ct">AI Education Services Agreement</h3><button type="button" id="closeTerms" aria-label="Close">×</button></div>
+  <div class="modal-body" tabindex="0">
+    <h4>1. Services</h4>
+    <p>The Instructor is Dwight Dillon-Seminario. The Client is the person enrolling, or both people in a couple.</p>
+    <p>Group classes: three (3) live online group classes in one month.</p>
+    <p>One on one: four (4) private online classes, held once a week for one month, with AI agents built around the Client's business.</p>
+    <h4>2. Fee</h4>
+    <p>Group classes are $500.00 USD per person or $750.00 USD per couple. One on one is $1,500.00 USD. The fee is due in full at enrollment and is non-refundable.</p>
+    <h4>3. Scheduling &amp; attendance</h4>
+    <p>Group classes are held on set dates. For one on one classes, the Client must notify the Instructor at least 24 hours in advance to reschedule, or that class is forfeited without makeup or refund.</p>
+    <h4>4. Payment</h4>
+    <p>No class is held until payment has been received and confirmed. A seat is not confirmed until payment is received.</p>
+    <h4>5. Refunds</h4>
+    <p>All sales are final. No refunds will be issued once payment has been made, for any reason.</p>
+    <h4>6. Recording &amp; private information</h4>
+    <p>The Instructor records the teaching portions of group classes. Client screens are not recorded. Clients agree not to put their own clients' names or details into any AI tool during class.</p>
+    <h4>7. Results &amp; responsibility</h4>
+    <p>The Instructor provides education and tools but does not guarantee specific business results. The Client bears sole responsibility for ethical and compliant use of any AI built.</p>
+    <h4>8. Governing law</h4>
+    <p>This agreement is governed by the laws of the State of North Carolina.</p>
+  </div>
+</dialog>
+
+<script>
+  const $ = id => document.getElementById(id);
+  const PLANS = {
+    solo:   {price: '$500',   label: 'Group classes, one person'},
+    couple: {price: '$750',   label: 'Group classes, couple'},
+    one:    {price: '$1,500', label: 'One on one'}
+  };
+  const PHONE = '+16263216858';
+  const plan = () => document.querySelector('input[name=plan]:checked').value;
+
+  function render() {
+    const k = plan(), p = PLANS[k];
+    $('partnerRow').hidden = k !== 'couple';
+    $('dateRow').hidden = k !== 'one';
+    $('book').hidden = k !== 'one';
+    document.querySelectorAll('.amount').forEach(e => e.textContent = p.price);
+    $('s3').textContent = k === 'one'
+      ? "Text me this, then pick your time for class 1. You'll get a calendar invite with the link."
+      : "Text me this, and I'll send you the class dates and the link.";
+
+    const lines = ["Hi Dwight, I'm in for the AI class!", 'Name: ' + $('fname').value.trim()];
+    if (k === 'couple') lines.push('Partner: ' + $('fpartner').value.trim());
+    lines.push('Email: ' + $('femail').value.trim(), 'Class: ' + p.label + ', ' + p.price);
+    if (k === 'one' && $('fdate').value) {
+      const [y, m, d] = $('fdate').value.split('-');
+      lines.push('Preferred start: ' + (+m) + '/' + (+d) + '/' + y);
+    }
+    lines.push('I agreed to the AI Education Services Agreement.');
+    $('msg').textContent = lines.join('\n');
+    $('sms').href = 'sms:' + PHONE + '?body=' + encodeURIComponent(lines.join('\n'));
+
+    const ok = $('fname').value.trim().length > 1
+      && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test($('femail').value.trim())
+      && (k !== 'couple' || $('fpartner').value.trim().length > 1)
+      && $('agreeBox').checked;
+    $('toPay').disabled = !ok;
+    if (!ok) { lock('step2'); lock('step3'); }
+  }
+  function lock(id) { $(id).classList.add('locked'); $(id).inert = true; }
+  function unlock(id) { $(id).classList.remove('locked'); $(id).inert = false; $(id).scrollIntoView({block: 'start'}); }
+
+  $('step1').addEventListener('input', render);
+  $('step1').addEventListener('submit', e => { e.preventDefault(); if (!$('toPay').disabled) unlock('step2'); });
+  $('toBook').addEventListener('click', () => unlock('step3'));
+  document.querySelectorAll('[data-pick]').forEach(a => a.addEventListener('click', () => {
+    document.querySelector('input[name=plan][value=' + a.dataset.pick + ']').checked = true; render();
+  }));
+  $('copy').addEventListener('click', async e => {
+    try { await navigator.clipboard.writeText($('msg').textContent); e.target.textContent = 'Copied. Send it to 626-321-6858'; }
+    catch { getSelection().selectAllChildren($('msg')); e.target.textContent = 'Selected. Copy it, then text 626-321-6858'; }
+  });
+  $('openTerms').addEventListener('click', () => $('contract').showModal());
+  $('closeTerms').addEventListener('click', () => $('contract').close());
+  $('contract').addEventListener('click', e => { if (e.target === $('contract')) $('contract').close(); });
+
+  document.querySelectorAll('.play').forEach(b => {
+    const v = b.previousElementSibling;
+    b.onclick = () => { b.hidden = true; v.controls = true; v.play(); };
+    v.onplay = () => document.querySelectorAll('video').forEach(o => { if (o !== v) o.pause(); });
+    v.onended = () => { v.controls = false; v.load(); b.hidden = false; };
+  });
+  render();
+</script>
+</body>
+</html>
