@@ -203,7 +203,8 @@
         <p class="sub">Learn it with other professionals.</p>
         <div class="prices"><div class="price">$500<small>per person</small></div><div class="price">$750<small>per couple</small></div></div>
         <ul>
-          <li>All three live classes that month</li>
+          <li><span>All three live classes: <b>Sundays, January 10, 17, and 24</b></span></li>
+          <li>3 to 5pm Eastern, noon to 2 Pacific, on Zoom</li>
           <li>Build your brain page in class</li>
           <li>Put your agents to work next to BSC Pro and myWFG.com</li>
           <li>Practice in between, come back with questions</li>
@@ -289,7 +290,7 @@
     <div class="step locked" id="step3" inert>
       <div class="num" aria-hidden="true">3</div>
       <h3>Tell me you're in</h3>
-      <p class="s" id="s3">Text me this, and I'll send you the class dates and the link.</p>
+      <p class="s" id="s3">Text me this, and I'll send you the Zoom link.</p>
       <div class="msg" id="msg"></div>
       <a class="btn" id="sms" href="sms:+16263216858">Text it to me</a>
       <button class="btn ghost" id="copy" type="button">Copy it instead</button>
@@ -305,7 +306,7 @@
   <div class="modal-body" tabindex="0">
     <h4>1. Services</h4>
     <p>The Instructor is Dwight Dillon-Seminario. The Client is the person enrolling, or both people in a couple.</p>
-    <p>Group classes: three (3) live online group classes in one month.</p>
+    <p>Group classes: three (3) live online group classes in one month. The January 2027 group meets Sundays, January 10, 17, and 24, from 3 to 5 PM Eastern.</p>
     <p>One on one: four (4) private online classes, held once a week for one month, with AI agents built around the Client's business.</p>
     <h4>2. Fee</h4>
     <p>Group classes are $500.00 USD per person or $750.00 USD per couple, which covers all three classes in that month. One on one is $1,500.00 USD, which covers all four classes. The fee is due in full at enrollment and is non-refundable.</p>
@@ -327,8 +328,8 @@
 <script>
   const $ = id => document.getElementById(id);
   const PLANS = {
-    solo:   {price: '$500',   label: 'Group classes, one person'},
-    couple: {price: '$750',   label: 'Group classes, couple'},
+    solo:   {price: '$500',   label: 'Group, January 10, 17, and 24, one person'},
+    couple: {price: '$750',   label: 'Group, January 10, 17, and 24, couple'},
     one:    {price: '$1,500', label: 'One on one'}
   };
   const PHONE = '+16263216858';
@@ -342,7 +343,7 @@
     document.querySelectorAll('.amount').forEach(e => e.textContent = p.price);
     $('s3').textContent = k === 'one'
       ? "Text me this, then pick your time for class 1. You'll get a calendar invite with the link."
-      : "Text me this, and I'll send you the class dates and the link.";
+      : "Text me this, and I'll send you the Zoom link. See you Sunday, January 10, at 3pm Eastern.";
 
     const lines = ["Hi Dwight, I'm in for the AI class!", 'Name: ' + $('fname').value.trim()];
     if (k === 'couple') lines.push('Partner: ' + $('fpartner').value.trim());
