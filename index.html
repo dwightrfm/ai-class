@@ -619,7 +619,7 @@
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const start = new IntersectionObserver(es => es.forEach(e => {
       if (e.isIntersecting) { e.target.classList.add('go'); start.unobserve(e.target); }
-    }), {threshold: .35});
+    }), {threshold: .2});
     document.querySelectorAll('.strip').forEach(st => {
       const p = st.querySelector('.bubble p'), words = p.textContent.split(' ');
       p.replaceChildren(...words.flatMap((w, i) => {
