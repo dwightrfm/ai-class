@@ -9,14 +9,14 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F1B33'/%3E%3Ctext x='32' y='43' font-family='Helvetica,Arial' font-size='31' font-weight='800' fill='%23F0532F' text-anchor='middle'%3EAI%3C/text%3E%3C/svg%3E">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://dwightrfm.github.io/ai-class/">
-<meta property="og:title" content="More time with people. Less time on admin.">
+<meta property="og:title" content="Just say it. It's done.">
 <meta property="og:description" content="Build your own smart system with AI in three Sundays, with Dwight Dillon. Starts January 10. 8 seats.">
-<meta property="og:image" content="https://dwightrfm.github.io/ai-class/assets/preview-2.jpg">
+<meta property="og:image" content="https://dwightrfm.github.io/ai-class/assets/preview-3.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <style>
   :root{
     --navy:#0F1B33; --navy2:#1B2A4A; --accent:#E5421F; --accent-d:#D13713;
-    --ink:#10182B; --muted:#5f6674; --line:#e3e6eb; --soft:#FAF8F6; --green:#5fd08a;
+    --ink:#10182B; --muted:#5f6674; --line:#e3e6eb; --soft:#FAF8F6; --green:#5fd08a; --cream:#FEEBC8;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
@@ -25,65 +25,91 @@
   :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 
   /* TOP */
-  header{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 100%);color:#fff;padding:54px 0 48px}
-  .eyebrow{font-size:11px;font-weight:700;letter-spacing:.26em;text-transform:uppercase;opacity:.7;margin-bottom:14px}
-  h1{font-size:34px;font-weight:800;letter-spacing:-.01em;line-height:1.15;margin-bottom:14px;text-wrap:balance}
-  h1 span{color:#F0532F}
-  h1 i{color:#fff;font-style:normal}
-  .lede{font-size:17px;opacity:.88;max-width:560px;text-wrap:pretty}
-  .by{margin-top:22px;font-size:13px;opacity:.8}
-  header .btn{width:auto;padding:14px 28px}
+  @font-face{font-family:Head;src:url(assets/head.woff2) format("woff2");font-weight:800;font-display:swap}
+  h1,h2.lead2,.pull,.big,.week .d b,.price,.bubble p{font-family:Head,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif}
+  .wide{max-width:1120px;margin:0 auto;padding:0 22px}
+  header{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 100%);color:#fff;padding:44px 0 60px}
+  .top{display:grid;grid-template-columns:1.12fr 1fr;gap:18px 56px;align-items:end}
+  .eyebrow{grid-column:1/-1;font-size:14px;font-weight:700;opacity:.8}
+  h1{font-size:clamp(56px,8.6vw,104px);font-weight:800;letter-spacing:-.035em;line-height:.94}
+  h1 span{color:#F0532F;display:block}
+  .lede{font-size:18px;opacity:.92;max-width:520px;text-wrap:pretty}
+  header .btn{width:auto;padding:16px 32px;font-size:17px}
 
-  section{padding:46px 0;border-bottom:1px solid var(--line)}
+  section{padding:64px 0;border-bottom:1px solid var(--line)}
   h2{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-d);margin-bottom:20px}
   h3{font-size:20px;font-weight:800;margin-bottom:6px}
 
-  /* SAY IT, DONE */
-  .demo{margin-top:34px;display:grid;grid-template-columns:1fr 34px 1fr;align-items:center}
-  .demo .box{border-radius:16px;padding:16px 18px;min-height:104px}
-  .demo .say{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.2)}
-  .demo .did{background:#fff;color:var(--ink)}
-  .demo .cap{font-size:12px;font-weight:700;display:flex;align-items:center;gap:8px;margin-bottom:8px}
-  .demo .say .cap{color:#FF9A82}
-  .demo .did .cap{color:#1c7a41}
-  .demo p{font-size:16px;font-weight:600;line-height:1.4}
-  .demo .arrow{text-align:center;font-size:20px;opacity:.75}
-  .wave{display:inline-flex;align-items:center;gap:3px;height:16px}
-  .wave i{width:3px;height:6px;border-radius:2px;background:#FF9A82;animation:talk .7s ease-in-out 5 alternate}
-  .wave i:nth-child(2){animation-delay:.12s;height:12px} .wave i:nth-child(3){animation-delay:.24s;height:16px}
-  .wave i:nth-child(4){animation-delay:.1s;height:9px} .wave i:nth-child(5){animation-delay:.3s;height:5px}
-  @keyframes talk{to{transform:scaleY(.35)}}
-  .demo .did{animation:land .5s cubic-bezier(.2,.8,.2,1) 1.5s backwards}
-  @keyframes land{from{opacity:0;transform:translateY(10px)}}
-  .demo-note{font-size:13px;opacity:.78;margin-top:12px}
+  /* SAY IT, DONE: two comic panels, a bubble in the first and a ticket in the second */
+  .strip{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  header .strip{margin-top:40px}
+  .panel{position:relative;margin:0;border-radius:20px;overflow:hidden;background:var(--cream);aspect-ratio:4/3;container-type:inline-size}
+  .panel img{width:100%;height:100%;object-fit:cover;display:block}
+  .strip.ink .panel{box-shadow:inset 0 0 0 3px var(--navy)} .strip.ink .panel img{padding:3px;border-radius:20px}
+  .bubble{position:absolute;left:3.5%;top:8%;width:38%;background:#fff;color:var(--navy);border:3px solid var(--navy);border-radius:18px;padding:12px 14px 14px}
+  .bubble::after{content:"";position:absolute;right:-11px;top:44%;width:16px;height:16px;background:#fff;border:solid var(--navy);border-width:3px 3px 0 0;transform:rotate(45deg) skew(12deg,12deg)}
+  .bubble p{font-size:clamp(12px,1.6px + 3.4cqw,20px);font-weight:800;line-height:1.2;letter-spacing:-.01em}
+  .wave{display:flex;align-items:center;gap:3px;height:18px;margin-bottom:6px}
+  .wave i{width:4px;height:7px;border-radius:2px;background:var(--accent)}
+  .wave i:nth-child(2){height:14px} .wave i:nth-child(3){height:18px} .wave i:nth-child(4){height:10px} .wave i:nth-child(5){height:5px}
+  .ticket{position:absolute;right:3%;top:9%;width:37.5%;background:#fff;color:var(--ink);border-radius:16px;padding:14px 16px;box-shadow:0 14px 34px rgba(15,27,51,.2);font-size:clamp(11.5px,5.6px + 2cqw,17px);line-height:1.35}
+  .ticket .ok{display:flex;align-items:center;gap:8px;font-size:.9em;font-weight:700;color:#1c7a41;margin-bottom:8px}
+  .ticket .ok::before{content:"✓";flex:none;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#1c7a41;color:#fff;font-size:13px}
+  .ticket b{display:block;font-size:1.13em;line-height:1.25}
+  .ticket ul{list-style:none} .ticket li+li,.ticket .foot{border-top:1px solid var(--line);margin-top:8px;padding-top:8px}
+  .ticket li b{display:inline;font-size:inherit}
+  .ticket .foot{font-size:.84em;color:var(--muted)}
+  .again{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;border:4px solid #fff;background:var(--accent-d);color:#fff;display:grid;place-items:center;cursor:pointer;transition:transform .12s}
+  .again:hover{transform:scale(1.06)} .again:active{transform:scale(.95)}
+  .again svg{width:26px;height:26px}
+  /* The words arrive one at a time, then the finished work lands. Only when scripts and motion are on. */
+  .play-on .w{opacity:0} .play-on .ticket{opacity:0;transform:translateY(16px) scale(.96)} .play-on .done img{opacity:.35}
+  .play-on.go .w{opacity:1;transition:opacity .16s linear calc(var(--i)*95ms + 200ms)}
+  .play-on.go .done img{opacity:1;transition:opacity .35s ease-out calc(var(--n)*95ms + 350ms)}
+  .play-on.go .ticket{opacity:1;transform:none;transition:opacity .25s ease-out calc(var(--n)*95ms + 500ms),transform .5s cubic-bezier(.2,.9,.25,1.15) calc(var(--n)*95ms + 500ms)}
+  .play-on.go .wave i{animation:talk .28s ease-in-out calc(var(--n)*.34) alternate}
+  @keyframes talk{to{transform:scaleY(.3)}}
+  .demo-note{font-size:14px;opacity:.82;margin-top:16px}
+
+  /* ONE DAY */
+  .day{background:#FFF8EA}
+  .day .strip+.when,.when{margin-top:54px}
+  .when{display:flex;align-items:baseline;gap:4px 14px;flex-wrap:wrap;margin-bottom:14px}
+  .when b{font-size:22px;font-weight:800;color:var(--navy)} .when span{font-size:15px;color:var(--muted)}
+  .day .intro{font-size:17px;max-width:600px}
+  .payoff{border:0;background:var(--navy);color:#fff}
+  .payoff img{display:block;width:100%;height:auto;border-radius:20px;margin-bottom:34px;grid-column:1/-1}
+  .payoff .wide{display:grid;grid-template-columns:1.12fr 1fr;gap:0 56px;align-items:center}
+  .payoff h2.lead2{color:#fff;font-size:clamp(34px,4.6vw,54px);line-height:1.02;letter-spacing:-.025em;margin:0}
+  .payoff p{font-size:17px;opacity:.92;max-width:520px}
+
   .under{display:block;font-size:13px;opacity:.85;margin-top:10px}
 
   /* LETTER */
-  .letter{font-size:17px}
-  .letter>*{max-width:620px}
+  .letter{font-size:17px;display:grid;grid-template-columns:1fr 1.05fr;gap:52px;align-items:center}
+  .letter img{width:100%;height:auto;border-radius:20px;display:block}
   .letter p+p{margin-top:16px}
-  h2.lead2{font-size:26px;font-weight:800;line-height:1.25;letter-spacing:-.01em;text-transform:none;color:var(--ink);margin-bottom:16px;text-wrap:balance}
+  h2.lead2{font-size:clamp(30px,4vw,42px);font-weight:800;line-height:1.08;letter-spacing:-.022em;text-transform:none;color:var(--ink);margin-bottom:16px;text-wrap:balance}
   .ps h2.lead2{color:#fff}
 
   /* HOURS */
-  .calc{background:var(--soft);border-radius:18px;padding:24px 24px 26px}
+  .calc{background:var(--cream);border-radius:18px;padding:24px 24px 26px}
   .calc label{font-size:16px;font-weight:700;display:block}
   .calc output{font-variant-numeric:tabular-nums}
   .calc input[type=range]{width:100%;height:44px;accent-color:var(--accent-d);cursor:pointer;margin:4px 0 6px}
-  .calc .tot{font-size:40px;font-weight:800;line-height:1.1;color:var(--navy);letter-spacing:-.01em}
+  .calc .tot{font-size:clamp(38px,8.4vw,72px);font-weight:800;line-height:1;color:var(--navy);letter-spacing:-.035em}
   .calc .eq{font-size:16px;margin-top:6px}
   .math{font-size:16px;margin-top:20px;max-width:620px}
 
   /* THREE SUNDAYS */
-  .weeks{display:grid;gap:14px}
-  .week{border:1px solid var(--line);border-radius:16px;padding:20px 22px;display:grid;grid-template-columns:104px 1fr;gap:20px}
-  .week .d{font-size:13px;color:var(--muted);line-height:1.4}
-  .week .d b{display:block;font-size:22px;color:var(--navy);line-height:1.15}
+  .weeks{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
+  .week{background:var(--soft);border-radius:20px;padding:22px 22px 24px;display:flex;flex-direction:column}
+  .week .d{font-size:14px;color:var(--muted);line-height:1.4;margin-bottom:12px}
+  .week .d b{display:block;font-size:46px;color:var(--accent-d);line-height:1;letter-spacing:-.03em;margin-bottom:4px}
   .week p{font-size:15px}
-  .week .out{margin-top:10px;font-size:14px;background:var(--soft);border-radius:10px;padding:10px 14px}
+  .week .out{margin-top:auto;font-size:15px} .week .out b{display:block;color:var(--navy)} .week .out::before{content:"";display:block;border-top:1px solid #d9d5cd;margin:16px 0 12px}
 
-  .pull{font-size:30px;font-weight:800;line-height:1.2;letter-spacing:-.015em;color:var(--navy);text-wrap:balance}
-  .pull+.who{font-size:14px;color:var(--muted);margin:10px 0 26px}
+  .pull{font-size:clamp(34px,4.8vw,54px);font-weight:800;line-height:1.02;letter-spacing:-.03em;color:var(--navy);text-wrap:balance}
 
   /* REASONS */
   .why{margin-top:30px;display:grid;gap:18px}
@@ -107,35 +133,27 @@
   .ps p{font-size:17px;max-width:600px;opacity:.92}
   .ps .btn{width:auto;padding:14px 28px}
 
-  .promise{margin-top:16px;border:2px solid var(--accent-d);border-radius:18px;padding:22px 24px} .promise p{font-size:16px;max-width:600px}
+  .promise{margin-top:16px;background:var(--cream);border-radius:20px;overflow:hidden;display:grid;grid-template-columns:1.15fr 1fr;gap:28px;align-items:end} .promise>div{padding:30px 0 32px 30px;align-self:center} .promise h3{font-family:Head,sans-serif;font-size:30px;line-height:1.08;letter-spacing:-.02em;margin-bottom:10px} .promise p{font-size:16px} .promise img{display:block;width:100%;height:100%;max-height:300px;object-fit:cover;object-position:50% 0}
 
   /* PHONE BAR */
   .bar{display:none}
 
-  /* CARDS */
-  .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-  .card{border:1px solid var(--line);border-radius:14px;padding:18px}
-  .card .ic{font-size:20px;margin-bottom:8px}
-  .card h4{font-size:15px;font-weight:800;margin-bottom:4px}
-  .card p{font-size:13.5px;color:var(--muted)}
-
-  /* PROOF */
-  .proof{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;text-align:center}
-  .stat{background:var(--soft);border-radius:14px;padding:20px 12px}
-  .stat .n{font-size:26px;font-weight:800;color:var(--navy);line-height:1.3}
-  .stat .l{font-size:12px;color:var(--muted);margin-top:4px}
-  .src{font-size:12px;color:var(--muted);margin:10px 0 24px;text-align:center}
-  /* Both videos end up the same height: 16:9 beside 9:16 */
-  .vids{display:grid;grid-template-columns:1.7778fr .5625fr;gap:14px}
+  /* PROOF: every video sits beside that person's name and words */
+  .told{display:grid;grid-template-columns:300px 1fr;gap:28px 48px;align-items:center;margin-top:32px}
+  .told.flip{grid-template-columns:1fr 1.25fr;margin-top:56px} .told.flip .vid{order:2}
+  .told .name{font-size:17px;font-weight:800;color:var(--accent-d);margin-bottom:10px} .told .name span{display:block;font-size:14px;font-weight:400;color:var(--muted)}
+  .told p{font-size:17px;max-width:560px} .told .pull{font-size:clamp(34px,4.6vw,54px);margin-bottom:18px;max-width:none} .told.flip .pull{font-size:clamp(34px,3.9vw,46px)} .told .pull~p+p{margin-top:14px}
+  .written{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start;margin-top:56px}
+  .src{font-size:13px;color:var(--muted);margin-top:22px}
   .vid{position:relative;border-radius:14px;overflow:hidden;background:var(--navy);aspect-ratio:16/9}
   .vid.tall{aspect-ratio:9/16}
   .vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
   .play{position:absolute;left:14px;bottom:14px;width:52px;height:52px;border:0;border-radius:50%;background:var(--accent-d);cursor:pointer;display:grid;place-items:center}
   .play::after{content:"";border-left:15px solid #fff;border-block:10px solid transparent;margin-left:5px}
   .play[hidden]{display:none}
-  .quote{border-left:3px solid var(--accent);background:var(--soft);border-radius:0 12px 12px 0;padding:16px 18px;margin-top:16px;font-size:14.5px}
+  .quote{background:var(--soft);border-radius:20px;padding:24px 26px;font-size:16px}
   .quote p+p{margin-top:10px}
-  .quote cite{display:block;margin-top:8px;font-size:12px;color:var(--muted);font-weight:700;font-style:normal}
+  .quote cite{display:block;margin-top:14px;font-size:14px;color:var(--muted);font-weight:700;font-style:normal}
   .quote summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--accent-d);margin-top:8px;padding:6px 0}
   .quote details[open] summary{margin-bottom:6px}
 
@@ -203,18 +221,25 @@
   footer{padding:40px 0;text-align:center;color:var(--muted);font-size:12px}
   [hidden]{display:none!important}
 
+  @media(max-width:760px){
+    .told{gap:18px} .told.flip .vid{order:0} .told.flip,.written{margin-top:40px}
+    .top,.strip,.letter,.weeks,.payoff .wide,.told,.told.flip,.written{grid-template-columns:minmax(0,1fr)} .letter{gap:26px} .strip{gap:10px} .promise{grid-template-columns:minmax(0,1fr);gap:0} .promise>div{padding:26px 22px 20px} .promise img{max-height:260px}
+  }
   @media(max-width:600px){
-    .grid,.offers,.vids{grid-template-columns:minmax(0,1fr)}
-    .proof{gap:8px} .stat{padding:16px 6px} .stat .n{font-size:22px}
+    section{padding:50px 0}
+    .offers{grid-template-columns:minmax(0,1fr)}
     .vid.tall{aspect-ratio:4/5} .vid.tall video{object-position:50% 60%}
     .prices{min-height:0}
-    header .btn{width:100%}
-    h1 span{display:inline-block}
+    header{padding:30px 0 40px} header .btn{width:100%}
     .pay-row{justify-content:center}
-    .demo{grid-template-columns:minmax(0,1fr)} .demo .arrow{transform:rotate(90deg);line-height:34px} .demo .box{min-height:0}
-    .week{grid-template-columns:minmax(0,1fr);gap:10px} .week .d b{display:inline;margin-right:8px}
+    .bubble{padding:8px 9px 9px;border-width:2.5px;border-radius:14px} .wave{height:13px;margin-bottom:4px;transform:scale(.8);transform-origin:0 50%}
+    .bubble::after{width:12px;height:12px;right:-8px;border-width:2.5px 2.5px 0 0}
+    .ticket{line-height:1.3;padding:3cqw;border-radius:13px} .ticket .ok{gap:6px;margin-bottom:5px} .ticket .ok::before{width:18px;height:18px;font-size:11px}
+    .ticket li+li,.ticket .foot{margin-top:5px;padding-top:5px}
+    .again{width:54px;height:54px;margin:-27px 0 0 -27px} .strip{margin-inline:-10px}
+    .payoff img{margin-bottom:24px} .payoff p{margin-top:12px}
     .fit{grid-template-columns:minmax(0,1fr)}
-    .pull{font-size:26px} .calc{padding:20px} .calc .tot{font-size:33px} .ps .btn{width:100%}
+    .calc{padding:20px} .calc .tot{font-size:33px} .ps .btn{width:100%}
     .bar{display:flex;position:fixed;inset:auto 0 0 0;z-index:5;background:#fff;border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));align-items:center;gap:14px;transform:translateY(110%);visibility:hidden;transition:transform .25s,visibility .25s}
     .bar.on{transform:none;visibility:visible}
     .bar div{font-size:13px;line-height:1.35;color:var(--muted);white-space:nowrap} .bar b{display:block;color:var(--ink);font-size:15px}
@@ -227,28 +252,67 @@
 <body>
 
 <header>
-  <div class="wrap">
-    <div class="eyebrow">Smart systems with AI</div>
-    <h1>More time with people. <span>Less time on admin.</span></h1>
-    <p class="lede">I talk into my phone, and the appointment shows up in BSC Pro. No typing. In three Sundays, I'll help you build a smart system of your own, so you and your team speak the same language and get back to people.</p>
-    <a class="btn" href="#offer">Save my seat</a>
-    <span class="under">Starts Sunday, January 10. 8 seats. With <b>Dwight Dillon</b>.</span>
-    <div class="demo">
-      <div class="box say"><div class="cap"><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>What I say</div><p>"Book Sam for Tuesday at 6, first visit."</p></div>
-      <div class="arrow" aria-hidden="true">→</div>
-      <div class="box did"><div class="cap"><span aria-hidden="true">✓</span>What shows up in BSC Pro</div><p>Sam, first visit<br>Tuesday, 6:00 PM</p></div>
+  <div class="wide">
+    <div class="top">
+      <div class="eyebrow">Smart systems with AI, with Dwight Dillon</div>
+      <h1>Just say it. <span>It's done.</span></h1>
+      <div>
+        <p class="lede">I talk into my phone, and the appointment shows up in BSC Pro. No typing. In three Sundays, I'll help you build a smart system of your own, so you get more time with people and less time on admin.</p>
+        <a class="btn" href="#offer">Save my seat</a>
+        <span class="under">Starts Sunday, January 10. 8 seats.</span>
+      </div>
     </div>
-    <p class="demo-note">Sam is an example. The rest is how I really put appointments in now.</p>
+    <div class="strip">
+      <figure class="panel say"><img src="assets/book-say.webp" width="1160" height="870" alt="Drawing of Dwight walking with an iced coffee, talking into his phone."><div class="bubble"><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><p>"Book a step 1+2 into BSC Pro for Sam Carter for tomorrow at 7p."</p></div></figure>
+      <figure class="panel done"><img src="assets/book-done.webp" width="1160" height="870" alt="Drawing of Dwight relaxing on a park bench, holding up his phone with a green check mark."><div class="ticket"><div class="ok">Booked</div><b>Sam Carter</b>Step 1+2<br>Tomorrow, <span style="white-space:nowrap">7:00 PM</span><div class="foot">In BSC Pro</div></div></figure>
+      <button class="again" type="button" aria-label="Play this one again"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="11.5" rx="3" fill="currentColor" stroke="none"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.5"/></svg></button>
+    </div>
+    <p class="demo-note">Sam is made up. The words are exactly how I say it. I use an AI app on my phone called Muse.</p>
   </div>
 </header>
 
 <section>
-  <div class="wrap letter">
-    <h2 class="lead2">You got into this to be with people. So why does so much of your day go to typing?</h2>
-    <p>You meet somebody great. Then you type in the name. Then the note. Then the appointment. Then a reminder, so you don't forget to follow up.</p>
-    <p>Now add your team. One person uses a notebook. One uses a spreadsheet. One keeps it all in their head. Everybody's working hard, and nobody's speaking the same language.</p>
-    <p>So I built a system. Now I talk into Muse, an AI app on my phone, and it puts the appointment into BSC Pro for me. <b>Just with my voice.</b></p>
-    <p>It's not magic. It's setup. And the setup is what I'll teach you.</p>
+  <div class="wide letter">
+    <img src="assets/old-way.webp" width="1100" height="813" alt="Drawing of Dwight at his desk late at night, covered in sticky notes, next to a tall stack of notebooks." loading="lazy">
+    <div>
+      <h2 class="lead2">You got into this to be with people. So why does so much of your day go to typing?</h2>
+      <p>You meet somebody great. Then you type in the name. Then the note. Then the appointment. Then a reminder, so you don't forget to follow up.</p>
+      <p>Now add your team. One person uses a notebook. One uses a spreadsheet. One keeps it all in their head. Everybody's working hard, and nobody's speaking the same language.</p>
+      <p>So I built a system. It's not magic. It's setup. <b>And the setup is what I'll teach you.</b></p>
+    </div>
+  </div>
+</section>
+
+<section class="day">
+  <div class="wide">
+    <h2 class="lead2">One day. Three quick talks.</h2>
+    <p class="intro">This is what your day can look like when you talk and your system does the typing. You'll build all three in class.</p>
+    <div class="when"><b>7:00 AM, still in pajamas</b><span>You build this in class 1</span></div>
+    <div class="strip ink">
+      <figure class="panel say"><img src="assets/plan-say.webp" width="1160" height="870" alt="Drawing of Dwight in pajama pants with a mug of coffee, talking into his phone in the kitchen." loading="lazy"><div class="bubble"><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><p>"Good morning. What should I do first today?"</p></div></figure>
+      <figure class="panel done"><img src="assets/plan-done.webp" width="1160" height="870" alt="Drawing of Dwight in a blazer walking out his front door, smiling at his phone." loading="lazy"><div class="ticket"><div class="ok">Your plan for today</div><ul><li><b>9:00</b> Call your 5 warmest people</li><li><b>12:00</b> Lunch, phone away</li><li><b>7:00</b> Sam, step 1+2</li></ul></div></figure>
+      <button class="again" type="button" aria-label="Play this one again"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="11.5" rx="3" fill="currentColor" stroke="none"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.5"/></svg></button>
+    </div>
+    <div class="when"><b>1:00 PM, walking to the car</b><span>You build this in class 2</span></div>
+    <div class="strip ink">
+      <figure class="panel say"><img src="assets/note-say.webp" width="1160" height="870" alt="Drawing of Dwight leaning on his parked car, talking into his phone." loading="lazy"><div class="bubble"><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><p>"Great lunch. Two kids, wants to save for college. Call back Thursday."</p></div></figure>
+      <figure class="panel done"><img src="assets/note-done.webp" width="1160" height="870" alt="Drawing of Dwight laughing and tossing his sticky notes and notebook in the air." loading="lazy"><div class="ticket"><div class="ok">Clean note</div><ul><li><b>Family:</b> two kids</li><li><b>Goal:</b> save for college</li><li><b>Next:</b> call Thursday</li></ul><div class="foot">Ready for BSC Pro</div></div></figure>
+      <button class="again" type="button" aria-label="Play this one again"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="11.5" rx="3" fill="currentColor" stroke="none"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.5"/></svg></button>
+    </div>
+    <div class="when"><b>9:00 PM, feet up</b><span>You build this in class 2</span></div>
+    <div class="strip ink">
+      <figure class="panel say"><img src="assets/text-say.webp" width="1160" height="870" alt="Drawing of Dwight on the couch in striped socks with a bowl of popcorn, talking into his phone." loading="lazy"><div class="bubble"><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><p>"Write Sam a thank-you text for tonight. Make it sound like me."</p></div></figure>
+      <figure class="panel done"><img src="assets/text-done.webp" width="1160" height="870" alt="Drawing of Dwight on a pickleball court giving a thumbs up." loading="lazy"><div class="ticket"><div class="ok">Draft, in my voice</div>"Sam, I really enjoyed tonight. What stood out to you?"<div class="foot">I read it. I hit send.</div></div></figure>
+      <button class="again" type="button" aria-label="Play this one again"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="11.5" rx="3" fill="currentColor" stroke="none"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.5"/></svg></button>
+    </div>
+  </div>
+</section>
+
+<section class="payoff">
+  <div class="wide">
+    <img src="assets/people.webp" width="1500" height="776" alt="Drawing of Dwight laughing with friends around a backyard table, his phone face down." loading="lazy">
+    <h2 class="lead2">Now look where the phone is.</h2>
+    <p>Face down. That's the whole point. AI does the typing, and you get to be there for the part only you can do.</p>
   </div>
 </section>
 
@@ -258,7 +322,7 @@
     <div class="calc">
       <label for="hrs">Typing, tracking, and looking things up: <output id="hrsOut" for="hrs">2 hours a day</output></label>
       <input type="range" id="hrs" min="0.5" max="6" step="0.5" value="2">
-      <div class="tot" id="tot">500 hours a year</div>
+      <div class="tot big" id="tot">500 hours a year</div>
       <p class="eq" id="eq">That's 12.5 full work weeks you could have spent with people.</p>
     </div>
     <p class="math">Now the easy math. Say your system gives you back just <b>one hour a week</b>. That's about 50 hours a year. At $500, you're getting your own time back for <b>$10 an hour</b>.</p>
@@ -266,7 +330,7 @@
 </section>
 
 <section>
-  <div class="wrap">
+  <div class="wide">
     <h2 class="lead2">Three Sundays. One working system.</h2>
     <div class="weeks">
       <div class="week"><div class="d"><b>Jan 10</b>Class 1</div><div><h3>Build the brain</h3><p>You talk, and AI writes one page about you: who you are, what you're chasing, how you like to work. We plug it in, and it plans your week before class ends.</p><p class="out"><b>You leave with</b> your brain page, plus three daily messages: a morning plan, a midday nudge, and a nightly check-in.</p></div></div>
@@ -278,24 +342,27 @@
 </section>
 
 <section>
-  <div class="wrap">
-    <p class="pull">"I'm a people person, not a systems person."</p>
-    <p class="who">Odalys Mendez, who said follow-ups, tracking, and logging appointments used to slip through the cracks. Then we built a system.</p>
-
-    <div class="vids">
-      <div class="vid"><video src="assets/emily.mp4" poster="assets/emily.jpg" preload="metadata" playsinline></video><button class="play" aria-label="Play Emily's video"></button></div>
+  <div class="wide">
+    <h2 class="lead2">They went first</h2>
+    <article class="told">
       <div class="vid tall"><video src="assets/odalys.mp4" poster="assets/odalys.jpg" preload="metadata" playsinline></video><button class="play" aria-label="Play Odalys's video"></button></div>
-    </div>
-
-    <div class="proof" style="margin-top:24px">
-      <div class="stat"><div class="n">4+ hrs</div><div class="l">a day back for Emily</div></div>
-      <div class="stat"><div class="n">0</div><div class="l">coding background needed</div></div>
-      <div class="stat"><div class="n">Under 24</div><div class="l">hours to fix Brilynn's tech snag</div></div>
-    </div>
-    <p class="src">Their words, their results. All four people here learned one on one. Yours will depend on you.</p>
-
-    <blockquote class="quote"><p>"It's like having a back office team work while I sleep, so I can spend time on what I love, connecting with people and changing people's lives."</p><cite>Odalys Mendez</cite></blockquote>
-    <blockquote class="quote"><p>"This experience with Dwight has truly been worth every penny of the investment."</p><p>"Now today, a huge portion of my daily business processes are automated."</p><cite>Emily Feliton, Financial Professional</cite></blockquote>
+      <div>
+        <p class="name">Odalys Mendez</p>
+        <p class="pull">"I'm a people person, not a systems person."</p>
+        <p>She said follow-ups, tracking, and logging appointments used to slip through the cracks. Then we built a system.</p>
+        <p>"It's like having a back office team work while I sleep, so I can spend time on what I love, connecting with people and changing people's lives."</p>
+      </div>
+    </article>
+    <article class="told flip">
+      <div class="vid"><video src="assets/emily.mp4" poster="assets/emily.jpg" preload="metadata" playsinline></video><button class="play" aria-label="Play Emily's video"></button></div>
+      <div>
+        <p class="name">Emily Feliton<span>Financial Professional</span></p>
+        <p class="pull">4+ hours a day back.</p>
+        <p>"This experience with Dwight has truly been worth every penny of the investment."</p>
+        <p>"Now today, a huge portion of my daily business processes are automated."</p>
+      </div>
+    </article>
+    <div class="written">
     <blockquote class="quote"><p>"He has a unique ability to take something that can feel complex or intimidating, like AI, and break it down into simple, practical steps that are easy to understand and apply right away. He's patient, clear, and genuinely wants people to succeed."</p>
       <details><summary>Read all of Kaili's words</summary>
         <p>"Working with Dwight has been incredibly valuable for my business. He has helped me streamline so many aspects of what I do through AI, improving efficiency, simplifying workflows, and creating systems that save both time and energy. What once felt overwhelming now feels much more manageable because of his guidance.</p>
@@ -305,6 +372,8 @@
       </details>
       <cite>Kaili Kimura, Senior Marketing Director &amp; Broker, Revolution Financial Management</cite></blockquote>
     <blockquote class="quote"><p>"Dwight was an excellent teacher when showing me how to create AI agents, very patient, knowledgeable, and when I had an issue with my terminal he was able to find a solution in less than 24 hours."</p><cite>Brilynn, Assistant to Olivia Sula-Wang</cite></blockquote>
+    </div>
+    <p class="src">Their words, their results. All four people here learned one on one. Yours will depend on you.</p>
   </div>
 </section>
 
@@ -342,7 +411,7 @@
         <a class="btn" href="#enroll" data-pick="one">Start my deep dive</a>
       </div>
     </div>
-    <div class="promise"><h3>If it isn't running, we're not done.</h3><p>Come to all three classes and do the practice. If your system still isn't up and running after class 3, we'll get on an extra call, just you and me, and finish it.</p></div>
+    <div class="promise"><div><h3>If it isn't running, we're not done.</h3><p>Come to all three classes and do the practice. If your system still isn't up and running after class 3, we'll get on an extra call, just you and me, and finish it.</p></div><img src="assets/dwight-smile.webp" width="900" height="654" alt="Dwight Dillon, smiling, in a red suit on a leather couch" loading="lazy"></div>
     <div class="why">
       <div><h4>Why only 8 seats?</h4><p>Because I look at every person's setup. With 30 people in the room, I couldn't.</p></div>
       <div><h4>Why is the group a third of the one on one?</h4><p>Because I teach it once and 8 people build it. You get the same way of thinking, and you share the room.</p></div>
@@ -384,7 +453,7 @@
 
 <section id="enroll">
   <div class="wrap">
-    <h2>Enroll in 3 steps</h2>
+    <h2 class="lead2" style="margin-bottom:34px">Save your seat in 3 steps</h2>
 
     <form class="step" id="step1">
       <div class="num" aria-hidden="true">1</div>
@@ -545,6 +614,24 @@
     $('eq').textContent = "That's " + (+(y / 40).toFixed(1)) + ' full work weeks you could have spent with people.';
   }
   hrs.addEventListener('input', hours); hours();
+
+  /* Comic strips: words arrive one at a time, then the finished work lands. */
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const start = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('go'); start.unobserve(e.target); }
+    }), {threshold: .35});
+    document.querySelectorAll('.strip').forEach(st => {
+      const p = st.querySelector('.bubble p'), words = p.textContent.split(' ');
+      p.replaceChildren(...words.flatMap((w, i) => {
+        const x = document.createElement('span'); x.className = 'w'; x.textContent = w; x.style.setProperty('--i', i);
+        return i ? [' ', x] : [x];
+      }));
+      st.style.setProperty('--n', words.length);
+      st.classList.add('play-on');
+      start.observe(st);
+      st.querySelector('.again').onclick = () => { st.classList.remove('go'); void st.offsetWidth; st.classList.add('go'); };
+    });
+  } else document.querySelectorAll('.again').forEach(b => b.hidden = true);
 
   const seen = new Map();
   const io = new IntersectionObserver(es => {
