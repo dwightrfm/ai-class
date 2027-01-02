@@ -157,6 +157,14 @@
   .quote summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--accent-d);margin-top:8px;padding:6px 0}
   .quote details[open] summary{margin-bottom:6px}
 
+  /* ACTION TAKER SPECIAL: hidden unless the script says the deadline has not passed */
+  .special{background:var(--accent-d);color:#fff;border-radius:20px;padding:28px 30px 30px;margin-bottom:16px}
+  .special[hidden],.hour[hidden]{display:none}
+  .special .tag{font-size:14px;font-weight:700;margin-bottom:8px}
+  .special h3{font-family:Head,sans-serif;font-size:clamp(28px,4.4vw,38px);line-height:1.06;letter-spacing:-.02em;margin-bottom:12px;text-wrap:balance}
+  .special p{font-size:16px;max-width:620px} .special p+p{margin-top:10px}
+  .hour{background:var(--cream);border-radius:12px;padding:12px 14px;font-size:15px;margin-bottom:16px}
+
   /* OFFER */
   .offers{display:grid;grid-template-columns:1fr 1fr;gap:16px}
   .offer{background:var(--navy);color:#fff;border-radius:18px;padding:28px 26px;display:flex;flex-direction:column}
@@ -380,6 +388,12 @@
 <section id="offer">
   <div class="wrap">
     <h2 class="lead2">Here's everything you get</h2>
+    <div class="special" id="special" hidden>
+      <p class="tag">For action takers. Ends Monday, January 4, 6 PM Eastern.</p>
+      <h3>Pay by Monday at 6. Get a private hour with me.</h3>
+      <p>I'll look at what you built, coach you, and help you refine your workflows. Just you and me, for one hour. It's included with your group seat when your payment is in by then.</p>
+      <p>We'll book it after class 2, so there's something to work on, and you'll use it by February 14. Couples do it together.</p>
+    </div>
     <div class="offers">
       <div class="offer">
         <h3>The group</h3>
@@ -490,6 +504,7 @@
       <div class="num" aria-hidden="true">2</div>
       <h3>Hold your seat</h3>
       <p class="s">Send <b class="amount">$500</b> by Venmo or Zelle with the note "AI Education." Your seat is yours once it lands.</p>
+      <p class="hour" id="hour" hidden><b>Your private hour with me is included</b> if your payment lands by Monday, January 4, 6 PM Eastern.</p>
       <div class="pay-method">
         <div class="pay-label">Venmo</div>
         <div class="pay-row">
@@ -533,6 +548,7 @@
     <p>The Instructor is Dwight Dillon-Seminario. The Client is the person enrolling, or both people in a couple.</p>
     <p>Group classes: three (3) live online group classes in one month. The January 2027 group meets Sundays, January 10, 17, and 24, from 3 to 5 PM Eastern.</p>
     <p>If a group Client attends all three classes and does the practice, and their system is still not up and running after class 3, the Instructor will provide one extra private online call to finish it.</p>
+    <p>Action taker special: a group Client whose full payment is received by 6 PM Eastern on Monday, January 4, 2027 also receives one (1) private one-hour online call with the Instructor. It is held after class 2 and must be used by February 14, 2027. A couple shares one call.</p>
     <p>One on one: four (4) private online classes, held once a week for one month, with an AI system built around the Client's business.</p>
     <h4>2. Fee</h4>
     <p>Group classes are $500.00 USD per person or $750.00 USD per couple, which covers all three classes in that month. One on one is $1,500.00 USD, which covers all four classes. The fee is due in full at enrollment and is non-refundable.</p>
@@ -559,6 +575,7 @@
     one:    {price: '$1,500', label: 'One on one'}
   };
   const PHONE = '+16263216858';
+  const SPECIAL_ENDS = new Date('2027-01-04T18:00:00-05:00');
   const plan = () => document.querySelector('input[name=plan]:checked').value;
 
   function render() {
@@ -566,6 +583,9 @@
     $('partnerRow').hidden = k !== 'couple';
     $('dateRow').hidden = k !== 'one';
     $('book').hidden = k !== 'one';
+    const over = Date.now() >= SPECIAL_ENDS;
+    $('special').hidden = over;
+    $('hour').hidden = over || k === 'one';
     document.querySelectorAll('.amount').forEach(e => e.textContent = p.price);
     $('s3').textContent = k === 'one'
       ? "Text me this, then pick your time for class 1. You'll get a calendar invite with the link."
@@ -647,6 +667,7 @@
     v.onended = () => { v.controls = false; v.load(); b.hidden = false; };
   });
   render();
+  setInterval(render, 30000);
 </script>
 </body>
 </html>
